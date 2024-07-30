@@ -1,1 +1,1 @@
-Welcome to the tech-challenge wiki!
+https://github.com/pangolin-do-golang/tech-challenge/wiki/Guia-de-uso-da-API
