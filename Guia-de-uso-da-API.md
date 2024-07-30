@@ -8,6 +8,32 @@ A API é dividia em quatro contextos: Usuário, Produto, Pedido, e Carrinho, com
 
 ## Casos de uso
 
+### Cliente existente
+Eu, como **usuário**, quero fazer um novo **Pedido** para um **Cliente** existente; esse Cliente solicitou os seguintes **Produtos**:
+* 2 unidades de California Roll;
+* 1 unidade de Salmon Teriyaki.
+
+1. Busco esse Cliente da base usando seu CPF:
+```shell
+curl --location --request GET 'http://localhost:8080/customer/00011122233' \
+--header 'Accept: application/json'
+```
+
+2. Guarde o ID recebido:
+```json
+{
+    "id": "f7cd98c4-a15a-4616-8623-cb88f7da173a",
+    "name": "Ronaldinho Gaúcho",
+    "cpf": "05936752070",
+    "email": "fulano@live.com",
+    "age": 44
+}
+```
+
+3. Continue na etapa [#3](#common)
+
+### Novo cliente
+
 Eu, como **usuário**, quero fazer um novo **Pedido** para um _novo_ **Cliente**; esse Cliente solicitou os seguintes **Produtos**:
 * 2 unidades de California Roll;
 * 1 unidade de Salmon Teriyaki.
@@ -36,7 +62,7 @@ curl --location --request POST 'localhost:8080/customer' \
 }
 ```
 
-3. Procurar o **Produto** _California Roll_ solicitado por esse **Cliente**
+3. <a name="common"></a> Procurar o **Produto** _California Roll_ solicitado por esse **Cliente**
 
 ```shell
 curl --location --request GET 'localhost:8080/product?search=California' \
